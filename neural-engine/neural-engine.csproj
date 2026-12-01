@@ -9,4 +9,8 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <ItemGroup>
+    <None Include="weights.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('weights.json')" />
+  </ItemGroup>
+
 </Project>

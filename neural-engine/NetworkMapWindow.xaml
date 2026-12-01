@@ -1,0 +1,46 @@
+<Window x:Class="neural_engine.NetworkMapWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Neural Engine - Živá mapa neuronů a konvolučních filtrů" Height="700" Width="980"
+        Background="#0D0D0F" Foreground="#FFFFFF"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock Text="ŽIVÁ MAPA NEURONOVÉ SÍTĚ" FontSize="14" FontWeight="Bold" Foreground="#6BD8CD"/>
+            <TextBlock x:Name="SubtitleText"
+                       Text="Nakresli znak nebo objekt v hlavním okně — uvidíš odezvu všech 16 konvolučních filtrů i propojení (synapse) mezi vrstvami."
+                       FontSize="11" Foreground="#8E8E93" Margin="0,2,0,0"/>
+        </StackPanel>
+
+        <!-- Horní pás: Vstup + 16 Conv1 feature map -->
+        <Border Grid.Row="1" Background="#161618" BorderBrush="#2C2C2E" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="CONV1 FEATURE MAPY (16 FILTRŮ · CO DETEKUJÍ HRANY A TVARY)"
+                           FontSize="10" FontWeight="SemiBold" Foreground="#8E8E93" Margin="0,0,0,8"/>
+                <WrapPanel x:Name="ConvMapsPanel" Orientation="Horizontal"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Legenda grafu -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,6">
+            <TextBlock Text="GRAF PROPOJENÍ (TOP NEURONY):" FontSize="10" FontWeight="SemiBold" Foreground="#8E8E93" Margin="0,0,16,0"/>
+            <Ellipse Width="10" Height="10" Fill="#30D158" Margin="0,0,5,0"/>
+            <TextBlock Text="Excitační signál (+)" FontSize="11" Foreground="#C4C7C8" Margin="0,0,16,0"/>
+            <Ellipse Width="10" Height="10" Fill="#FF453A" Margin="0,0,5,0"/>
+            <TextBlock Text="Inhibiční signál (-)" FontSize="11" Foreground="#C4C7C8"/>
+        </StackPanel>
+
+        <!-- Dolní graf vrstev -->
+        <Border Grid.Row="3" Background="#161618" BorderBrush="#2C2C2E" BorderThickness="1" CornerRadius="8" ClipToBounds="True">
+            <Canvas x:Name="NetworkGraphCanvas" SizeChanged="NetworkGraphCanvas_SizeChanged"/>
+        </Border>
+    </Grid>
+</Window>
