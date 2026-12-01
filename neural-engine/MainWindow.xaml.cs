@@ -64,11 +64,12 @@ namespace neural_engine
 
         private void PixelGrid_MouseDown(object sender, MouseButtonEventArgs e)
         {
+            this.Focus();
             _isDrawing = true;
             DrawAtMousePosition(e.GetPosition(PixelGrid));
         }
 
-        private void PixelGrid_MouseMove(object sender, MouseEventArgs e)
+        private void PixelGrid_MouseMove(object sender, System.Windows.Input.MouseEventArgs e)
         {
             if (_isDrawing)
             {
@@ -176,15 +177,16 @@ namespace neural_engine
 
         private void Window_KeyDown(object sender, KeyEventArgs e)
         {
+            Key key = (e.Key == Key.ImeProcessed) ? e.ImeProcessedKey : e.Key;
             int digit = -1;
 
-            if (e.Key >= Key.D0 && e.Key <= Key.D9)
+            if (key >= Key.D0 && key <= Key.D9)
             {
-                digit = e.Key - Key.D0;
+                digit = key - Key.D0;
             }
-            else if (e.Key >= Key.NumPad0 && e.Key <= Key.NumPad9)
+            else if (key >= Key.NumPad0 && key <= Key.NumPad9)
             {
-                digit = e.Key - Key.NumPad0;
+                digit = key - Key.NumPad0;
             }
 
             if (digit != -1)
@@ -215,7 +217,8 @@ namespace neural_engine
             PredictionsList.Items.Refresh();
             PredictedDigitText.Text = "-";
             ConfidenceText.Text = "Jistota: 0.0 %";
-            Keyboard.ClearFocus();
+
+            this.Focus();
         }
 
         private void LoadWeights_Click(object sender, RoutedEventArgs e)
@@ -231,6 +234,8 @@ namespace neural_engine
                 _network.LoadWeights(dialog.FileName);
                 RunInference();
             }
+
+            this.Focus();
         }
 
         private void Window_Closing(object sender, CancelEventArgs e)

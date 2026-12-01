@@ -4,6 +4,7 @@
         Title="Neural Engine - Digit Recognizer" Height="540" Width="820"
         Background="#121212" Foreground="#FFFFFF"
         WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize"
+        Focusable="True"
         KeyDown="Window_KeyDown"
         Closing="Window_Closing">
 
